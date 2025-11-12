@@ -1,0 +1,14 @@
+{
+  "name": "obfuscation-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare": "mkdir -p dist",
+    "build": "npm run prepare && cp src/index.html dist/ && cp src/style.css dist/ && npx javascript-obfuscator src/main.js --output dist/main.js --compact true --seed 12345 --sourceMap true && mv main.js.map dist/ || true",
+    "start": "npx http-server dist -p 8080",
+    "test": "echo \"No tests\""
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^5.0.0"
+  }
+}
